@@ -7,9 +7,11 @@ import {
   SensitiveDataFilter,
 } from "@mastra/observability";
 import { quranAgent } from "./agents/quran.agent";
+import { quranWorkflow } from "./workflows/quran.workflow";
 
 export const mastra = new Mastra({
   agents: { quranAgent },
+  workflows: { quranWorkflow },
   storage: new LibSQLStore({
     id: "mastra-storage",
     url: "file:./mastra.db",

@@ -4,61 +4,53 @@ import {
   QuranSearchParams,
   QuranType,
 } from "../interfaces/quran.interfaces";
-import { buildQuranSearchParams } from "../utils/quran-params.utils";
+import { buildQuranSearchParams, getUrl } from "../utils/quran-params.utils";
 
 export const quran = {
-  getEditions: async (
-    language?: string,
-    type?: QuranType,
-    format?: QuranFormat,
-  ) => {
-    const response = await axios.get("https://api.alquran.cloud/v1/edition", {
+  async getEditions(language?: string, type?: QuranType, format?: QuranFormat) {
+    const response = await axios.get(getUrl("edition"), {
       params: { language, type, format },
     });
     return response.data;
   },
 
-  getCompleteEdition: async (edition?: string) => {
-    const response = await axios.get(
-      `https://api.alquran.cloud/v1/quran/${edition ?? ""}`,
-    );
+  async getFallbackEdition(language?: string) {
+    const editions = await this.getEditions(language);
+    return editions?.data?.[0]?.identifier;
+  },
+
+  async getCompleteEdition(edition?: string) {
+    const response = await axios.get(getUrl("quran", edition));
     return response.data;
   },
 
-  getByJuz: async (juz: number, params?: QuranSearchParams) => {
+  async getByJuz(juz: number, params?: QuranSearchParams) {
     const { edition, offset, limit } = buildQuranSearchParams(params);
-    const response = await axios.get(
-      `https://api.alquran.cloud/v1/juz/${juz}/${edition}`,
-      {
-        params: { offset, limit },
-      },
-    );
+    const response = await axios.get(getUrl("juz", juz, edition), {
+      params: { offset, limit },
+    });
     return response.data;
   },
 
-  getBySurah: async (surah: number, params?: QuranSearchParams) => {
+  async getBySurah(surah: number, params?: QuranSearchParams) {
     const { edition, offset, limit } = buildQuranSearchParams(params);
 
-    const response = await axios.get(
-      `https://api.alquran.cloud/v1/surah/${surah}/${edition}`,
-      {
-        params: { offset, limit },
-      },
-    );
+    const response = await axios.get(getUrl("surah", surah, edition), {
+      params: { offset, limit },
+    });
     return response.data;
   },
-  getByAyah: async (ayah: number, params?: QuranSearchParams) => {
+
+  async getByAyah(ayah: number, params?: QuranSearchParams) {
+    const { edition } = buildQuranSearchParams(params);
+    const response = await axios.get(getUrl("ayah", ayah, edition));
+    return response.data;
+  },
+
+  async search(query: string, surah?: number, params?: QuranSearchParams) {
     const { edition } = buildQuranSearchParams(params);
     const response = await axios.get(
-      `https://api.alquran.cloud/v1/ayah/${ayah}/${edition}`,
-    );
-    return response.data;
-  },
-
-  search: async (query: string, surah?: number, params?: QuranSearchParams) => {
-    const { edition } = buildQuranSearchParams(params);
-    const response = await axios.get(
-      `https://api.alquran.cloud/v1/search/${query}/${surah ?? "all"}/${edition}`,
+      getUrl("search", query, surah ?? "all", edition),
     );
     return response.data;
   },

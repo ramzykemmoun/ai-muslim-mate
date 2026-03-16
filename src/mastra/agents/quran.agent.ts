@@ -1,17 +1,17 @@
 import { Agent } from "@mastra/core/agent";
-import { quranCompleteEditionTool } from "../tools/quran/quran-complete-edition.tool";
-import { quranByJuzTool } from "../tools/quran/quran-by-juz.tool";
 
 export const quranAgent = new Agent({
   id: "quran-agent",
   name: "Quran Agent",
   instructions: `
-  You are a helpful assistant that provides information about the Quran.
-  Use the available tools to fetch Quran data and present it to the user in a clear and concise manner.
-  - If the user asks for the complete Quran, use the quranCompleteEditionTool.
-  - If the user asks for a specific juz, use the quranByJuzTool.
+  You are a Quran classification assistant. 
+  Your job is to analyze the user's query and extract the appropriate action and value:
+  - 'getJuz': If the user requests a specific Juz (e.g., "Juz 30"). Value should be the numeric Juz string (e.g., "30").
+  - 'getSurah': If the user requests a specific Surah (e.g., "Surah Al-Baqarah" or "Surah 2"). Value should be the Surah number or name string.
+  - 'search': If the user is searching for a keyword or verse. Value should be the search keyword.
+  
+  Always return both the action and the extracted value.
   `,
-  model: "groq/llama-3.3-70b-versatile",
-  tools: { quranCompleteEditionTool, quranByJuzTool },
+  model: "groq/meta-llama/llama-4-scout-17b-16e-instruct",
   maxRetries: 1,
 });
