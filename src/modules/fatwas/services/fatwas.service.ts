@@ -5,6 +5,7 @@ import {
   FatwaSearchResults,
 } from "../interfaces/fatwas.interfaces";
 
+const BASE_URL = "https://www.islamweb.net";
 export const fatwas = {
   async search(query: string, page: number = 1): Promise<FatwaSearchResults> {
     const data: FatwaSearch[] = [];
@@ -22,15 +23,15 @@ export const fatwas = {
     url.set("device", "0");
     url.set("generalsearch", "1");
     url.set("exact", "0");
-    url.set("range", "0");
+    url.set("range", "1");
     url.set("start", ((page - 1) * 35).toString());
     url.set("txt", query);
 
     const articles = await getHTMLContent(
-      `https://www.islamweb.net/ar/SearchEngine/arttab.php?${url.toString()}`,
+      `${BASE_URL}/ar/SearchEngine/arttab.php?${url.toString()}`,
     );
     const fatwas = await getHTMLContent(
-      `https://www.islamweb.net/ar/SearchEngine/fattab.php?${url.toString()}`,
+      `${BASE_URL}/ar/SearchEngine/fattab.php?${url.toString()}`,
     );
     const $ = cheerio.load(`${articles}${fatwas}`);
 
@@ -38,7 +39,11 @@ export const fatwas = {
       const title = $(element).find("h5 a").text().trim();
       const link = $(element).find("h5 a").attr("href") || "";
       const description = $(element).find(".desc").text().trim();
-      data.push({ title, link, description });
+      data.push({
+        title,
+        link: `${BASE_URL}${link}`,
+        description,
+      });
     });
 
     return {

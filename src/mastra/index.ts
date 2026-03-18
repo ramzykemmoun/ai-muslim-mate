@@ -7,12 +7,13 @@ import {
   SensitiveDataFilter,
 } from "@mastra/observability";
 import { quranAgent } from "./agents/quran.agent";
+import { fatwasAgent } from "./agents/fatwas.agent";
 import { quranWorkflow } from "./workflows/quran.workflow";
-import { fatwas } from "@/modules/fatwas/services/fatwas.service";
+import { fatwasWorkflow } from "./workflows/fatwas.workflow";
 
 export const mastra = new Mastra({
-  agents: { quranAgent },
-  workflows: { quranWorkflow },
+  agents: { quranAgent, fatwasAgent },
+  workflows: { quranWorkflow, fatwasWorkflow },
   storage: new LibSQLStore({
     id: "mastra-storage",
     url: "file:./mastra.db",
@@ -30,7 +31,4 @@ export const mastra = new Mastra({
       },
     },
   }),
-});
-fatwas.searchAll("zakat", 2).then((results) => {
-  console.log(results);
 });

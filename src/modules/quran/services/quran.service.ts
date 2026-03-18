@@ -54,4 +54,9 @@ export const quran = {
     );
     return response.data;
   },
+
+  async getMetadata() {
+    const response = await axios.get(getUrl("meta"));
+    return response.data;
+  },
 };
