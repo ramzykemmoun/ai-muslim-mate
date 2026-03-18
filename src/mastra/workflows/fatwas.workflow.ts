@@ -13,7 +13,6 @@ const extractFatwaQuery = createStep({
     if (!fatwasAgent) throw new Error("Fatwas agent not found");
 
     const result = await fatwasAgent.generate(inputData.query);
-    console.log(result.text);
     return result.text;
   },
 });
@@ -25,7 +24,6 @@ export const searchFatwas = createStep({
     data: z.any(),
   }),
   execute: async ({ inputData }) => {
-    console.log({ inputData });
     const data = await fatwas.searchAll(inputData, 1);
     return { data };
   },

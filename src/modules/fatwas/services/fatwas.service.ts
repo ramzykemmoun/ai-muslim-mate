@@ -1,5 +1,5 @@
 import * as cheerio from "cheerio";
-import { getHTMLContent } from "@/common/utils/web-scrapping/web-scrapping.utils";
+import { getHTMLContent } from "@/common/web-scrapping.utils";
 import {
   FatwaSearch,
   FatwaSearchResults,
@@ -65,8 +65,6 @@ export const fatwas = {
     let hasMore = true;
 
     while (hasMore) {
-      console.log(`Scraping page ${page}...`);
-
       const result = await this.search(query, page);
 
       if (result.data.length === 0) {
