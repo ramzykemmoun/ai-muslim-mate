@@ -49,7 +49,6 @@ export const quran = {
 
   async search(query: string, surah?: number, params?: QuranSearchParams) {
     const { edition } = buildQuranSearchParams(params);
-    console.log(getUrl("search", query, surah ?? "all", edition));
     const response = await axios.get(
       getUrl("search", query, surah ?? "all", edition),
     );
