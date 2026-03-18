@@ -31,6 +31,6 @@ export const mastra = new Mastra({
     },
   }),
 });
-fatwas.getDetails().then((results) => {
+fatwas.searchAll("zakat", 2).then((results) => {
   console.log(results);
 });
