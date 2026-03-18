@@ -8,6 +8,7 @@ import {
 } from "@mastra/observability";
 import { quranAgent } from "./agents/quran.agent";
 import { quranWorkflow } from "./workflows/quran.workflow";
+import { fatwas } from "@/modules/fatwas/services/fatwas.service";
 
 export const mastra = new Mastra({
   agents: { quranAgent },
@@ -29,4 +30,7 @@ export const mastra = new Mastra({
       },
     },
   }),
+});
+fatwas.getDetails().then((results) => {
+  console.log(results);
 });
