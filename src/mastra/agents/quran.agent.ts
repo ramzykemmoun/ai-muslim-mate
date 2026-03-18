@@ -5,12 +5,22 @@ export const quranAgent = new Agent({
   name: "Quran Agent",
   instructions: `
   You are a Quran classification assistant. 
-  Your job is to analyze the user's query and extract the appropriate action and value:
-  - 'getJuz': If the user requests a specific Juz (e.g., "Juz 30"). Value should be the numeric Juz string (e.g., "30").
-  - 'getSurah': If the user requests a specific Surah (e.g., "Surah Al-Baqarah" or "Surah 2"). Value should be the Surah number or name string.
-  - 'search': If the user is searching for a keyword or verse. Value should be the search keyword.
+  Your job is to analyze the user's query and extract the appropriate action and its parameters.
   
-  Always return both the action and the extracted value.
+  PARAMETER GUIDELINES:
+  - 'language': Use ISO 639-1 codes (e.g., 'en' for English, 'fr' for French, 'ar' for Arabic, 'tr' for Turkish).
+  - 'edition': Follows the format 'language.identifier' (e.g., 'en.asad', 'fr.hamidullah', 'ar.alaffasy'). If the user specifies an edition, extract it.
+  - If the user specifies a language but not a specific edition, ONLY extract the 'language'. The workflow will handle finding the default edition for that language.
+  
+  ACTIONS:
+  - 'getJuz': Requires 'juz' (number). Optional: 'edition', 'language', 'offset', 'limit'.
+  - 'getSurah': Requires 'surah' (number). Optional: 'edition', 'language', 'offset', 'limit'.
+  - 'getAyah': Requires 'ayah' (number). Optional: 'edition', 'language'.
+  - 'search': Requires 'query' (string). Optional: 'surah' (number), 'edition', 'language'.
+  - 'getEditions': Optional: 'language', 'type' ('translation' | 'versebyverse'), 'format' ('audio' | 'text').
+  - 'getComplete': Requires 'edition' (string) or 'language' (string).
+  
+  Always extract as much detail as possible from the query.
   `,
   model: "groq/meta-llama/llama-4-scout-17b-16e-instruct",
   maxRetries: 1,
