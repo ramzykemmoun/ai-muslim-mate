@@ -1,7 +1,7 @@
+import { Agent } from "@mastra/core/agent";
 import { searchFatwasTool } from "../tools/fatwas.tools";
-import { BaseAgent } from "../utils/agent.utils";
 
-export const fatwasAgent = new BaseAgent({
+export const fatwasAgent = new Agent({
   id: "fatwas-agent",
   name: "Fatwas Agent",
   instructions: `

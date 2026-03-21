@@ -1,7 +1,7 @@
+import { Agent } from "@mastra/core/agent";
 import { prayerTimesTool } from "../tools/prayer-times.tools";
-import { BaseAgent } from "../utils/agent.utils";
 
-export const prayerTimesAgent = new BaseAgent({
+export const prayerTimesAgent = new Agent({
   id: "prayer-times-agent",
   name: "Prayer Times Agent",
   instructions: `

@@ -1,4 +1,4 @@
-import { BaseAgent } from "../utils/agent.utils";
+import { Agent } from "@mastra/core/agent";
 import {
   getJuzTool,
   getSurahTool,
@@ -8,7 +8,7 @@ import {
   getCompleteEditionTool,
 } from "@/mastra/tools/quran.tools";
 
-export const quranAgent = new BaseAgent({
+export const quranAgent = new Agent({
   id: "quran-agent",
   name: "Quran Agent",
   instructions: `

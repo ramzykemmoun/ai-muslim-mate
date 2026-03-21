@@ -13,7 +13,7 @@ export const quranMetadataTool = createTool({
     Get comprehensive metadata about the Holy Quran. 
     Use this tool to retrieve:
     - The total count of Ayahs and Surahs.
-    - A complete list of all Surahs including their number, Arabic name (e.g., سُورَةُ ٱلْفَاتِحَةِ), English name (e.g., Al-Faatiha), English translation, number of Ayahs per Surah, and Revelation Type (Meccan/Medinan).
+    - A complete list of all Surahs including their number, Arabic name, English name, translation, number of Ayahs, and Revelation Type (Meccan/Medinan).
     - General structure information for routing or validating Quranic references.
   `,
   inputSchema: extractActionSchema,
@@ -26,21 +26,21 @@ export const quranMetadataTool = createTool({
 
 export const getJuzTool = createTool({
   id: "get_juz",
-  description: "Récupère le contenu d'un Juz spécifique du Coran (1-30)",
+  description: "Retrieve the content of a specific Quran Juz (1-30)",
   inputSchema: z.object({
-    juz: z.number().describe("Le numéro du Juz"),
+    juz: z.string().describe("The Juz number"),
     language: z.string().optional(),
     edition: z.string().optional(),
-    offset: z.number().optional(),
-    limit: z.number().optional(),
+    offset: z.string().optional().nullable(),
+    limit: z.string().optional().nullable(),
   }),
   execute: async (input) => {
     const finalEdition =
       input.edition ?? (await quran.getFallbackEdition(input.language));
-    return quran.getByJuz(input.juz, {
+    return quran.getByJuz(Number(input.juz), {
       edition: finalEdition,
-      offset: input.offset,
-      limit: input.limit,
+      offset: Number(input.offset) ?? undefined,
+      limit: Number(input.limit) ?? undefined,
     });
   },
   outputSchema: z.any(),
@@ -48,22 +48,21 @@ export const getJuzTool = createTool({
 
 export const getSurahTool = createTool({
   id: "get_surah",
-  description: "Récupère les versets d'une sourate spécifique (1-114)",
+  description: "Retrieve the verses of a specific Surah (1-114)",
   inputSchema: z.object({
-    surah: z.string().describe("Surah number"),
+    surah: z.string().describe("The Surah number"),
     language: z.string().optional(),
     edition: z.string().optional(),
-    offset: z.string().optional(),
-    limit: z.string().optional(),
+    offset: z.string().optional().nullable(),
+    limit: z.string().optional().nullable(),
   }),
   execute: async (input) => {
-    console.log({ input });
     const finalEdition =
       input.edition ?? (await quran.getFallbackEdition(input.language));
     return quran.getBySurah(Number(input.surah), {
       edition: finalEdition,
-      offset: Number(input.offset),
-      limit: Number(input.limit),
+      offset: Number(input.offset) ?? undefined,
+      limit: Number(input.limit) ?? undefined,
     });
   },
   outputSchema: z.any(),
@@ -71,33 +70,36 @@ export const getSurahTool = createTool({
 
 export const getAyahTool = createTool({
   id: "get_ayah",
-  description: "Récupère un verset spécifique par son numéro global (1-6236)",
+  description: "Retrieve a specific verse by its global Ayah number (1-6236)",
   inputSchema: z.object({
-    ayah: z.number().describe("Le numéro global de l'ayah"),
+    ayah: z.string().describe("The global Ayah number"),
     language: z.string().optional(),
     edition: z.string().optional(),
   }),
   execute: async (input) => {
     const finalEdition =
       input.edition ?? (await quran.getFallbackEdition(input.language));
-    return quran.getByAyah(input.ayah, { edition: finalEdition });
+    return quran.getByAyah(Number(input.ayah), { edition: finalEdition });
   },
   outputSchema: z.any(),
 });
 
 export const searchQuranTool = createTool({
   id: "search_quran",
-  description: "Recherche un texte ou un mot-clé dans le Coran",
+  description: "Search for specific text or keywords within the Quran",
   inputSchema: z.object({
-    query: z.string().describe("Le texte à rechercher"),
-    surah: z.number().optional().describe("Optionnel: limiter à une sourate"),
+    query: z.string().describe("The text to search for"),
+    surah: z
+      .string()
+      .optional()
+      .describe("Optional: limit search to a specific Surah"),
     language: z.string().optional(),
     edition: z.string().optional(),
   }),
   execute: async (input) => {
     const finalEdition =
       input.edition ?? (await quran.getFallbackEdition(input.language));
-    return quran.search(input.query, input.surah, {
+    return quran.search(input.query, Number(input.surah) ?? undefined, {
       edition: finalEdition,
     });
   },
@@ -106,7 +108,7 @@ export const searchQuranTool = createTool({
 
 export const getEditionsTool = createTool({
   id: "get_editions",
-  description: "Liste les éditions disponibles (traductions, récitations)",
+  description: "List available editions (translations, recitations)",
   inputSchema: z.object({
     language: z.string().optional(),
     type: z.enum(QuranType).optional(),
@@ -120,7 +122,7 @@ export const getEditionsTool = createTool({
 
 export const getCompleteEditionTool = createTool({
   id: "get_complete_edition",
-  description: "Récupère l'intégralité du Coran pour une édition donnée",
+  description: "Retrieve the entire Quran for a specific edition",
   inputSchema: z.object({
     language: z.string().optional(),
     edition: z.string().optional(),

@@ -1,11 +1,10 @@
-import { BaseAgent } from "../utils/agent.utils";
-
+import { Agent } from "@mastra/core/agent";
 import { quranAgent } from "./quran.agent";
 import { fatwasAgent } from "./fatwas.agent";
 import { tafseerAgent } from "./tafseer.agent";
 import { prayerTimesAgent } from "./prayer-times.agent";
 
-export const routeAgent = new BaseAgent({
+export const routeAgent = new Agent({
   id: "route-agent",
   name: "Route Agent",
   instructions: `
