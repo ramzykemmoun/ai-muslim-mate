@@ -7,7 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "mastra dev",
     "build": "mastra build",
-    "start": "mastra start"
+    "start": "mastra start",
+    "server": "npx tsx src/app.ts"
   },
   "keywords": [],
   "author": "",
@@ -17,8 +18,10 @@
     "node": ">=22.13.0"
   },
   "dependencies": {
+    "@mastra/ai-sdk": "^1.2.0",
     "@mastra/core": "^1.13.2",
     "@mastra/evals": "^1.1.2",
+    "@mastra/express": "^1.2.6",
     "@mastra/libsql": "^1.7.1",
     "@mastra/loggers": "^1.0.2",
     "@mastra/mcp-docs-server": "^1.1.13",

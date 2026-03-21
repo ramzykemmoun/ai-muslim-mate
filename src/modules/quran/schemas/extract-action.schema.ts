@@ -16,4 +16,4 @@ export const extractActionSchema = z.object({
   offset: z.number().optional().nullable(),
   limit: z.number().optional().nullable(),
 });
-export type ExtractActionOutput = z.infer<typeof extractActionSchema>;
+export type ExtractQuranActionOutput = z.infer<typeof extractActionSchema>;

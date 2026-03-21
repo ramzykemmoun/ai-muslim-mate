@@ -1,14 +1,19 @@
 ﻿import { z } from "zod";
 import { tafseer } from "@/modules/tafseer/services/tafseer.service";
-import { tafseerActionSchema, TafseerActionOutput } from "@/modules/tafseer/schemas/extract-action.schema";
+import {
+  tafseerActionSchema,
+  TafseerActionOutput,
+} from "@/modules/tafseer/schemas/extract-action.schema";
 import { createStep, createWorkflow } from "@mastra/core/workflows";
 
-const extractActionStep = createStep({
+export const extractTafseerActionStep = createStep({
   id: "extract-tafseer-action",
   inputSchema: z.object({ query: z.string() }),
   outputSchema: tafseerActionSchema,
   execute: async ({ inputData, mastra }) => {
-    mastra.getLogger().info("Extracting tafseer action from query: Tafseer Workflow");
+    mastra
+      .getLogger()
+      .info("Extracting tafseer action from query: Tafseer Workflow");
 
     const tafseerAgent = mastra.getAgentById("tafseer-agent");
     if (!tafseerAgent) throw new Error("Tafseer agent not found");
@@ -43,6 +48,6 @@ export const tafseerWorkflow = createWorkflow({
   inputSchema: z.object({ query: z.string() }),
   outputSchema: z.object({ data: z.any() }),
 })
-  .then(extractActionStep)
+  .then(extractTafseerActionStep)
   .then(getTafseerStep)
   .commit();

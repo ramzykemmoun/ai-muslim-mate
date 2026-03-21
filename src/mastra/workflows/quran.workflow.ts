@@ -4,13 +4,13 @@ import {
   QuranType,
 } from "@/modules/quran/interfaces/quran.interfaces";
 import {
-  ExtractActionOutput,
+  ExtractQuranActionOutput,
   extractActionSchema,
 } from "@/modules/quran/schemas/extract-action.schema";
 import { quran } from "@/modules/quran/services/quran.service";
 import { createStep, createWorkflow } from "@mastra/core/workflows";
 
-const extractActionStep = createStep({
+export const extractQuranActionStep = createStep({
   id: "extract-action",
   inputSchema: z.object({
     query: z.string(),
@@ -29,7 +29,7 @@ const extractActionStep = createStep({
         schema: extractActionSchema,
       },
     });
-    return result.object as ExtractActionOutput;
+    return result.object as ExtractQuranActionOutput;
   },
 });
 
@@ -133,36 +133,54 @@ export const quranWorkflow = createWorkflow({
     data: z.any(),
   }),
 })
-  .then(extractActionStep)
+  .then(extractQuranActionStep)
   .branch([
     [
-      async ({ inputData }: { inputData: ExtractActionOutput }) =>
-        inputData.action === "getJuz",
+      async ({
+        inputData: { action },
+      }: {
+        inputData: ExtractQuranActionOutput;
+      }) => action === "getJuz",
       getJuzStep,
     ],
     [
-      async ({ inputData }: { inputData: ExtractActionOutput }) =>
-        inputData.action === "getSurah",
+      async ({
+        inputData: { action },
+      }: {
+        inputData: ExtractQuranActionOutput;
+      }) => action === "getSurah",
       getSurahStep,
     ],
     [
-      async ({ inputData }: { inputData: ExtractActionOutput }) =>
-        inputData.action === "getAyah",
+      async ({
+        inputData: { action },
+      }: {
+        inputData: ExtractQuranActionOutput;
+      }) => action === "getAyah",
       getAyahStep,
     ],
     [
-      async ({ inputData }: { inputData: ExtractActionOutput }) =>
-        inputData.action === "search",
+      async ({
+        inputData: { action },
+      }: {
+        inputData: ExtractQuranActionOutput;
+      }) => action === "search",
       searchStep,
     ],
     [
-      async ({ inputData }: { inputData: ExtractActionOutput }) =>
-        inputData.action === "getEditions",
+      async ({
+        inputData: { action },
+      }: {
+        inputData: ExtractQuranActionOutput;
+      }) => action === "getEditions",
       getEditionsStep,
     ],
     [
-      async ({ inputData }: { inputData: ExtractActionOutput }) =>
-        inputData.action === "getComplete",
+      async ({
+        inputData: { action },
+      }: {
+        inputData: ExtractQuranActionOutput;
+      }) => action === "getComplete",
       getCompleteStep,
     ],
   ])
