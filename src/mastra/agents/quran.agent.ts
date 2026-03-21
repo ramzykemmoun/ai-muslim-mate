@@ -1,4 +1,12 @@
 import { BaseAgent } from "../utils/agent.utils";
+import {
+  getJuzTool,
+  getSurahTool,
+  getAyahTool,
+  searchQuranTool,
+  getEditionsTool,
+  getCompleteEditionTool,
+} from "@/mastra/tools/quran.tools";
 
 export const quranAgent = new BaseAgent({
   id: "quran-agent",
@@ -31,4 +39,12 @@ export const quranAgent = new BaseAgent({
   `,
   model: "groq/meta-llama/llama-4-scout-17b-16e-instruct",
   maxRetries: 1,
+  tools: {
+    getJuzTool,
+    getSurahTool,
+    getAyahTool,
+    searchQuranTool,
+    getEditionsTool,
+    getCompleteEditionTool,
+  },
 });

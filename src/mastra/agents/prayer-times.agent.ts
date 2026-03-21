@@ -1,4 +1,4 @@
-import { prayerTimesTool } from "../tools/prayer-times.tool";
+import { prayerTimesTool } from "../tools/prayer-times.tools";
 import { BaseAgent } from "../utils/agent.utils";
 
 export const prayerTimesAgent = new BaseAgent({
