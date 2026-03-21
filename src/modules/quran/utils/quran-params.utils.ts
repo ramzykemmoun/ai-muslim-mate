@@ -11,6 +11,6 @@ export const buildQuranSearchParams = (params?: QuranSearchParams) => {
   };
 };
 
-export const getUrl = (...segments: (string | number | undefined)[]) => {
+export const getUrl = (...segments: (string | number | undefined | null)[]) => {
   return [BASE_URL, ...segments].filter(Boolean).join("/");
 };

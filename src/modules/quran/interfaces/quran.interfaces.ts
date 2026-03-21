@@ -1,7 +1,7 @@
 export interface QuranSearchParams {
-  edition?: string[] | string;
-  offset?: number;
-  limit?: number;
+  edition?: string[] | string | null;
+  offset?: number | null;
+  limit?: number | null;
 }
 
 export enum QuranFormat {

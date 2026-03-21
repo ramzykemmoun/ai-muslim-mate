@@ -1,26 +1,14 @@
+import { z } from "zod";
 import {
   QuranFormat,
   QuranType,
 } from "@/modules/quran/interfaces/quran.interfaces";
+import {
+  ExtractActionOutput,
+  extractActionSchema,
+} from "@/modules/quran/schemas/extract-action.schema";
 import { quran } from "@/modules/quran/services/quran.service";
 import { createStep, createWorkflow } from "@mastra/core/workflows";
-import { z } from "zod";
-
-const extractActionSchema = z.object({
-  action: z.string(),
-  juz: z.number().optional(),
-  surah: z.number().optional(),
-  ayah: z.number().optional(),
-  query: z.string().optional(),
-  edition: z.union([z.string(), z.array(z.string())]).optional(),
-  language: z.string().optional(),
-  type: z.string().optional(),
-  format: z.string().optional(),
-  offset: z.number().optional(),
-  limit: z.number().optional(),
-});
-
-type ExtractActionOutput = z.infer<typeof extractActionSchema>;
 
 const extractActionStep = createStep({
   id: "extract-action",
@@ -29,6 +17,8 @@ const extractActionStep = createStep({
   }),
   outputSchema: extractActionSchema,
   execute: async ({ inputData, mastra }) => {
+    mastra.getLogger().info("Extracting action from query : Quran Workflow");
+
     const { query } = inputData;
 
     const quranAgent = mastra.getAgentById("quran-agent");
@@ -39,7 +29,6 @@ const extractActionStep = createStep({
         schema: extractActionSchema,
       },
     });
-
     return result.object as ExtractActionOutput;
   },
 });
