@@ -1,6 +1,6 @@
-import { Agent } from "@mastra/core/agent";
+import { BaseAgent } from "../utils/agent.utils";
 
-export const quranAgent = new Agent({
+export const quranAgent = new BaseAgent({
   id: "quran-agent",
   name: "Quran Agent",
   instructions: `

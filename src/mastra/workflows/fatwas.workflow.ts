@@ -12,7 +12,7 @@ const extractFatwaQuery = createStep({
     const fatwasAgent = mastra.getAgentById("fatwas-agent");
     if (!fatwasAgent) throw new Error("Fatwas agent not found");
 
-    const result = await fatwasAgent.generate(inputData.query);
+    const result = await fatwasAgent.generate(inputData.query, {});
     return result.text;
   },
 });
