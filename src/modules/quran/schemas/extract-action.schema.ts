@@ -5,7 +5,7 @@ export const extractActionSchema = z.object({
   juz: z.number().optional().nullable(),
   surah: z.number().optional().nullable(),
   ayah: z.number().optional().nullable(),
-  query: z.string().optional().nullable(),
+  search: z.string().optional().nullable(),
   edition: z
     .union([z.string(), z.array(z.string())])
     .optional()

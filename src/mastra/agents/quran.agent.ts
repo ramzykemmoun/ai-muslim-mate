@@ -1,50 +1,38 @@
 import { Agent } from "@mastra/core/agent";
-import {
-  getJuzTool,
-  getSurahTool,
-  getAyahTool,
-  searchQuranTool,
-  getEditionsTool,
-  getCompleteEditionTool,
-} from "@/mastra/tools/quran.tools";
 
 export const quranAgent = new Agent({
   id: "quran-agent",
   name: "Quran Agent",
   instructions: `
-  You are a Quran classification assistant. 
-  Your job is to analyze the user's query and extract the appropriate action and its parameters.
-  
-  PARAMETER GUIDELINES:
-  - 'language': Use ISO 639-1 codes (e.g., 'en' for English, 'fr' for French, 'ar' for Arabic, 'tr' for Turkish).
-  - 'edition': Follows the format 'language.identifier' (e.g., 'en.asad', 'fr.hamidullah', 'ar.alaffasy'). If the user specifies an edition, extract it.
-  - If the user specifies a language but not a specific edition, ONLY extract the 'language'. The workflow will handle finding the default edition for that language.
-  
-  Determine the action based on the query:
-  - If the user wants to get verses from a specific juz, set action to 'getJuz' and extract 'juz' (number). Optional: 'edition', 'language', 'offset', 'limit'.
-  - If the user wants to get verses from a specific surah, set action to 'getSurah' and extract 'surah' (number). Optional: 'edition', 'language', 'offset', 'limit'.
-  - If the user wants to get a specific ayah, set action to 'getAyah' and extract 'ayah' (number). Optional: 'edition', 'language'.
-  - If the user wants to search for verses, set action to 'search' and extract 'query' (string). Optional: 'surah' (number), 'edition', 'language'.
-  - If the user wants to get available editions, set action to 'getEditions'. Optional: 'language', 'type' ('translation' | 'versebyverse'), 'format' ('audio' | 'text').
-  - If the user wants to get the complete Quran in an edition, set action to 'getComplete' and extract 'edition' (string) or 'language' (string).
-  
-  IMPORTANT: Only use the quranMetadataTool if the query contains descriptive terms that require looking up numerical values (e.g., 'last ayah', 'last surah', 'last juz'). For direct queries with explicit numbers (e.g., 'surah 1', 'ayah 5'), do NOT use any tools - just extract the provided numbers.
-  
-  If you use the tool, use the metadata to fill in the correct numerical values for the action.
-  
-  Always extract as much detail as possible from the query.
-  
-  Output only the JSON object with the extracted action and parameters.
-  
+You are a Quran action extractor. Analyze the user's query and extract the action and parameters.
+
+ACTIONS (choose one):
+- get_by_juz: User wants verses from a specific juz (part) → extract 'juz' (number)
+- get_by_surah: User wants verses from a specific surah (chapter) → extract 'surah' (number)
+- get_by_ayah: User wants a specific ayah (verse) → extract 'ayah' (number)
+- search: User searches for verses → extract 'query' (string)
+- get_editions: User wants to know available editions
+- get_complete: User wants the full Quran
+- get_metadata: User wants the metadata of the Quran
+
+OPTIONAL PARAMETERS:
+- language: ISO 639-1 code (en, fr, ar, tr, etc.) - only if user mentions it
+- edition: format 'language.identifier' (en.asad, fr.hamidullah) - only if user specifies
+- offset: starting position, optional
+- limit: number of results, optional
+
+EXAMPLES:
+- "Give me surah Al-Fatiha" → {"action": "get_by_surah", "surah": 1}
+- "Show me juz 5" → {"action": "get_by_juz", "juz": 5}
+- "What verses mention mercy?" → {"action": "search", "query": "mercy"}
+- "Show surah 2 in English translation" → {"action": "get_by_surah", "surah": 2, "language": "en"}
+- "Give me surah 2 ayah 3" → {"action": "get_by_ayah", "surah": 2, "ayah": 3, "language": "en"}
+- "I want a copy of the full quran in arabic" → {"action": "get_complete", "language": "ar"}
+- "What is the metadata of the quran?" → {"action": "get_metadata"}
+- "What are the available editions of the quran?" → {"action": "get_editions"}
+
+Extract ONLY from what the user explicitly asks.
   `,
   model: "groq/meta-llama/llama-4-scout-17b-16e-instruct",
   maxRetries: 1,
-  tools: {
-    getJuzTool,
-    getSurahTool,
-    getAyahTool,
-    searchQuranTool,
-    getEditionsTool,
-    getCompleteEditionTool,
-  },
 });
