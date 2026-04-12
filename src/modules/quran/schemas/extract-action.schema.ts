@@ -1,11 +1,11 @@
 import { z } from "zod";
 
-export const extractActionSchema = z.object({
+export const extractQuranActionSchema = z.object({
   action: z.string(),
   juz: z.number().optional().nullable(),
   surah: z.number().optional().nullable(),
   ayah: z.number().optional().nullable(),
-  query: z.string().optional().nullable(),
+  search: z.string().optional().nullable(),
   edition: z
     .union([z.string(), z.array(z.string())])
     .optional()
@@ -16,4 +16,4 @@ export const extractActionSchema = z.object({
   offset: z.number().optional().nullable(),
   limit: z.number().optional().nullable(),
 });
-export type ExtractQuranActionOutput = z.infer<typeof extractActionSchema>;
+export type ExtractQuranActionOutput = z.infer<typeof extractQuranActionSchema>;
