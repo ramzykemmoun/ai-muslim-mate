@@ -3,7 +3,7 @@ import { quran } from "../services/quran.service";
 import { QuranAction } from "../interfaces/quran.interfaces";
 import { HonoBindings, HonoVariables } from "@mastra/hono";
 import {
-  extractActionSchema,
+  extractQuranActionSchema,
   ExtractQuranActionOutput,
 } from "../schemas/extract-action.schema";
 
@@ -32,12 +32,11 @@ quranRoutes.get("/chat", async (c) => {
 
   const result = await quranAgent.generate(query, {
     structuredOutput: {
-      schema: extractActionSchema,
+      schema: extractQuranActionSchema,
     },
   });
 
   const output = result.object as ExtractQuranActionOutput;
-  console.log({ output });
 
   if (output.action === QuranAction.GET_BY_JUZ) {
     const data = await quran.getByJuz(output.juz!, {
